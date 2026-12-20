@@ -34,6 +34,7 @@
     ? "املا بياناتك واحجز طقمك. مش هتدفع أي حاجة دلوقتي."
     : "املا بياناتك، وهنكلمك على واتساب نأكد الطلب قبل الشحن. الدفع عند الاستلام.";
   $("#pKit").textContent = fmt(P.kit);
+  if ($("#heroPrice")) $("#heroPrice").textContent = fmt(P.kit);
   if (P.kitFrom2 && P.kitFrom2 < P.kit) $("#pMulti").textContent = fmt(P.kitFrom2); else $("#pMultiRow").hidden = true;
   $("#pShip").textContent = P.shippingNote || "";
   $("#pMode").textContent = PRE ? (CFG.PREORDER_NOTE || "") : "الدفع عند الاستلام، ومن حقك تعاين الشحنة قبل ما تدفع.";

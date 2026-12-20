@@ -108,3 +108,7 @@ summary{font-weight:800;cursor:pointer;color:var(--night)}
 .price-box{margin-bottom:22px}
 .legal h1{color:var(--night);font-size:28px}
 .legal{padding:40px 0}
+
+.hero-price{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(217,185,140,.5);border-radius:12px;padding:8px 14px;margin:0 0 18px;font-size:16px}
+.hero-price b{color:var(--moon);font-size:24px;margin:0 4px}
+.hero-price small{opacity:.8;font-size:13px}
