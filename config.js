@@ -5,7 +5,7 @@
    ===================================================================== */
 window.SETR_CONFIG = {
   // رابط Google Apps Script Web App (انظر backend/SETUP.md). فاضي = وضع تجريبي (الطلب يتحفظ في المتصفح بس).
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbzK93rEV6uBBTjcB4kB-Au8Ggxsz5OIfPm2DiV2vOa3yzBPflybj2uvdSUPB6s7a3j9/exec",
 
   WHATSAPP_NUMBER: "201065381919",
   PHONE_DISPLAY: "0106 538 1919",
