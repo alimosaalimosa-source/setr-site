@@ -129,3 +129,29 @@
       .catch(function () { fail(); });
   });
 })();
+
+/* عداد الزوار: يسجل فتح الصفحة برقم زائر عشوائي بدون بيانات شخصية. لاستبعاد جهازك افتح الموقع مرة بـ ?notrack=1 (وللرجوع ?notrack=0). */
+(function () {
+  function hit() {
+    try {
+      var api = (window.SETR_CONFIG || {}).API_URL, q = new URLSearchParams(location.search), nt = q.get("notrack"), LS = localStorage;
+      if (nt === "1") LS.setItem("visit_off", "1");
+      if (nt === "0") LS.removeItem("visit_off");
+      if (LS.getItem("visit_off") || navigator.webdriver || !api || !window.fetch || /^(localhost|127\.)/.test(location.hostname)) return;
+      var id = LS.getItem("visit_id"), isNew = !id;
+      if (isNew) {
+        id = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+        LS.setItem("visit_id", id);
+      }
+      var ref = "";
+      try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) { ref = ""; }
+      if (ref === location.hostname) ref = "";
+      var src = q.get("src") || q.get("utm_source") || (/facebook|fb\.com/.test(ref) ? "facebook" : /google/.test(ref) ? "google" : ref);
+      if (src) sessionStorage.setItem("visit_src", src); else src = sessionStorage.getItem("visit_src") || "";
+      var page = location.pathname.replace(/^\/+|\/+$/g, "").replace(/(^|\/)index\.html$|\.html$/, "") || "index";
+      fetch(api, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "hit", v: id, p: page, s: src, r: ref, m: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 1 : 0, n: isNew ? 1 : 0 }) }).catch(function () {});
+    } catch (e) { /* العداد لا يعطل الصفحة */ }
+  }
+  if (document.readyState === "complete") hit(); else window.addEventListener("load", hit);
+})();
